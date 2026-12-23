@@ -4,7 +4,7 @@ process.env['NOBLE_REPORT_ALL_HCI_EVENTS'] = 1
 process.env['BLENO_HCI_DEVICE_ID'] = 0
 process.env['NOBLE_HCI_DEVICE_ID'] = 1
 
-const noble = require('@abandonware/noble');
+const noble = require('@stoprocent/noble');
 const keiserParser = require('./keiserParser.js')
 const KeiserBLE = require('./BLE/keiserBLE')
 
@@ -55,7 +55,7 @@ function sendFillInData() {
 noble.on('discover', (peripheral) => {
 
    	//console.log(`[Central] Found device ${peripheral.advertisement.localName} ${peripheral.address}`); 
-	if (peripheral.advertisement.localName == "M3") 
+	if (peripheral.advertisement.localName == "M3" || peripheral.advertisement.localName == "M3i")
 	{
         try
         {

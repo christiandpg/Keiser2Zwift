@@ -1,6 +1,7 @@
 #!/bin/sh
 
-hciconfig hci0 up
-hciconfig hci1 up
-/home/pi/.config/nvm/versions/node/v10.22.0/bin/node index.js
+sudo rfkill unblock bluetooth
+sudo hciconfig hci0 up
+sudo hciconfig hci1 up
 
+exec /home/pi/.nvm/versions/node/v16.20.2/bin/node index.js

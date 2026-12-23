@@ -1,5 +1,4 @@
-const Bleno = require('@abandonware/bleno');
-var DEBUG = false;
+const Bleno = require('@stoprocent/bleno');
 
 // Spec
 // Status op code
@@ -31,32 +30,12 @@ class FitnessMachineStatusCharacteristic extends Bleno.Characteristic {
       properties: ['notify'],
       descriptors: []
     })
-    this._updateValueCallback = null
-  }
-
-  onSubscribe (maxValueSize, updateValueCallback) {
-    if (DEBUG) console.log('[fitness-machine-status-characteristic.js] - client subscribed')
-    this._updateValueCallback = updateValueCallback
-    return this.RESULT_SUCCESS
-  }
-
-  onUnsubscribe () {
-    if (DEBUG) console.log('[fitness-machine-status-characteristic.js] - client unsubscribed')
-    this._updateValueCallback = null
-    return this.RESULT_UNLIKELY_ERROR
   }
 
   notify (event) {
-    if (DEBUG) console.log('[fitness-machine-status-characteristic.js] - notify')
-    var buffer = new Buffer.from(2)
-    // speed + power + heart rate
+    var buffer = Buffer.alloc(2)
     buffer.writeUInt8(StatusOpCode.startedResumedUser, 0)
-
-    if (this._updateValueCallback) {
-      this._updateValueCallback(buffer)
-    } else {
-      if (DEBUG) console.log('[fitness-machine-status-characteristic.js] - nobody is listening')
-    }
+    super.notify(buffer) // send to all subscribed clients via base class
     return this.RESULT_SUCCESS
   }
 }

@@ -1,4 +1,4 @@
-const Bleno = require('@abandonware/bleno');
+const Bleno = require('@stoprocent/bleno');
 
 const CyclingPowerMeasurementCharacteristic = require('./cycling-power-measurement-characteristic');
 const StaticReadCharacteristic = require('./static-read-characteristic');

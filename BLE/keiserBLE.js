@@ -1,4 +1,4 @@
-const bleno = require('@abandonware/bleno');
+const bleno = require('@stoprocent/bleno');
 const EventEmitter = require('events');
 const CyclingPowerService = require('./cycling-power-service');
 const FitnessMachineService = require('./ftms-service');

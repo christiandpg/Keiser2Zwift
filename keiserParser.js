@@ -1,25 +1,25 @@
-global.atob = require("atob");
-
-const encodeStringToBytes = (rawString) => {
-    let data = atob(rawString)
-    let bytes = new Uint8Array(data.length)
-    for (let i = 0; i < bytes.length; i++) {
-      bytes[i] = data.charCodeAt(i)
-    }
-    return bytes
-  }
-  
   const getAdvertisingData = (response) => {
     let advertisingData;
     if (typeof response.advertisement !== 'string') {
-      let advertisement = encodeStringToBytes(response.advertisement.manufacturerData)
-      advertisingData = [].slice.call(advertisement, 2)
-    } else {
-      let advertisement = encodeStringToBytes(response.advertisement)
-      if (advertisement.length > 17) {
-        advertisingData = [].slice.call(advertisement, 11)
+      let manufacturerData = response.advertisement.manufacturerData;
+      // @stoprocent/noble returns manufacturerData as a Buffer directly
+      if (Buffer.isBuffer(manufacturerData)) {
+        advertisingData = [].slice.call(manufacturerData, 2)
       } else {
-        advertisingData = Array.from(advertisement)
+        // Legacy: base64 string (old noble versions)
+        let data = atob(manufacturerData)
+        let bytes = new Uint8Array(data.length)
+        for (let i = 0; i < bytes.length; i++) bytes[i] = data.charCodeAt(i)
+        advertisingData = [].slice.call(bytes, 2)
+      }
+    } else {
+      let data = atob(response.advertisement)
+      let bytes = new Uint8Array(data.length)
+      for (let i = 0; i < bytes.length; i++) bytes[i] = data.charCodeAt(i)
+      if (bytes.length > 17) {
+        advertisingData = [].slice.call(bytes, 11)
+      } else {
+        advertisingData = Array.from(bytes)
       }
     }
     return advertisingData

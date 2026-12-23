@@ -10,8 +10,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@abandonware/bleno": "^0.5.1-2",
-    "@abandonware/noble": "^1.9.2-9",
-    "atob": "^2.1.2"
+    "@stoprocent/bleno": "^0.12.5",
+    "@stoprocent/bluetooth-hci-socket": "^2.2.6",
+    "@stoprocent/noble": "^2.5.3"
   }
 }

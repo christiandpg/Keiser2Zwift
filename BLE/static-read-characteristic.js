@@ -1,4 +1,4 @@
-const Bleno = require('@abandonware/bleno');
+const Bleno = require('@stoprocent/bleno');
 
 class StaticReadCharacteristic extends Bleno.Characteristic {
 	constructor(uuid, description, value) {
@@ -15,10 +15,10 @@ class StaticReadCharacteristic extends Bleno.Characteristic {
 		});
 		this.uuid = uuid;
 		this.description = description;
-		this._value = Buffer.isBuffer(value) ? value : new Buffer(value);
+		this._value = Buffer.isBuffer(value) ? value : Buffer.from(value);
 	}
 	
-	onReadRequest(offset, callback) {
+	onReadRequest(connection, offset, callback) {
 		console.log('OnReadRequest : ' + this.description);
 		callback(this.RESULT_SUCCESS, this._value.slice(offset, this._value.length));
 	};

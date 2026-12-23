@@ -1,5 +1,5 @@
 // Doc: https://www.bluetooth.com/specifications/gatt/viewer?attributeXmlFile=org.bluetooth.service.fitness_machine.xml
-const Bleno = require('@abandonware/bleno');
+const Bleno = require('@stoprocent/bleno');
 
 const IndoorBikeDataCharacteristic = require('./indoor-bike-data-characteristic');
 const StaticReadCharacteristic = require('./static-read-characteristic');
